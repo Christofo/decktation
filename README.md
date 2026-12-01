@@ -4,6 +4,48 @@
 
 # Decktation — Push-to-Talk Dictation for Steam Deck
 
+> [!NOTE]
+> **This fork adds a Linux ARM64 build** for Snapdragon handhelds and tablets. The code is on the [`feat/linux-arm64`](https://github.com/Christofo/decktation/tree/feat/linux-arm64) branch. Everything below the ARM64 section is the original [silverfoxy/decktation](https://github.com/silverfoxy/decktation) README, and its download links install the **x86-64** plugin.
+
+## ARM64 build in this fork
+
+A native, experimental `Decktation-arm64.zip` for devices running ARM64 Steam with Decky Loader's `PluginLoader-arm64`.
+
+- **Native ARM64:** the bundled Python, audio, controller, and typing components are all built for ARM64.
+- **Parakeet only:** choose Parakeet V3 or Ultra. Speech is transcribed locally on the CPU. Whisper is not included, and a saved Whisper model changes to Parakeet V3.
+- **Tuned for Snapdragon:** built with dotprod, fp16, and i8mm instructions, and kept off the efficiency cores. On an unsupported CPU, Decktation reports the missing features instead of crashing.
+- **Fewer host requirements:** Parakeet and the controller listener can run without Python installed on the device.
+- **Manual updates:** the built-in updater is off, because the stable catalog lists x86-64 packages only. Do not accept a Decktation update from Decky's store, because it would replace this build.
+
+### Tested device
+
+| | |
+|---|---|
+| Device | Lenovo Legion Tab Gen 3 (TB321FU) |
+| SoC | Snapdragon 8 Gen 3 (SM8650) |
+| OS | [enij90/armada-tb321fu](https://github.com/enij90/armada-tb321fu), an unofficial and experimental Armada port |
+| Result | Dictation and the recording overlay work. It felt at least 10x faster than the previous setup on this tablet (informal, not a benchmark). |
+
+Other devices are untested. The build targets Snapdragon 8 Gen 2 and newer; see the [requirements](https://github.com/Christofo/decktation/blob/feat/linux-arm64/doc/ARM64.md#requirements).
+
+### Build and install
+
+Use an ARM64 machine, or Apple Silicon, with Docker or Podman, Node, and Python 3:
+
+```bash
+git clone -b feat/linux-arm64 https://github.com/Christofo/decktation.git
+cd decktation
+npm install
+npm run build
+./scripts/build-arm64.sh
+```
+
+Rename `build-output/Decktation-arm64.zip` to `Decktation.zip`, then choose **Install Plugin from ZIP** in Decky Settings. The first use downloads a model of about 740 MB. See the [ARM64 guide](https://github.com/Christofo/decktation/blob/feat/linux-arm64/doc/ARM64.md) for details and troubleshooting.
+
+Report problems with this build to [this fork](https://github.com/Christofo/decktation), not to silverfoxy or the Armada project.
+
+---
+
 [![Build and tests](https://github.com/silverfoxy/decktation/actions/workflows/build.yml/badge.svg?branch=master&event=push)](https://github.com/silverfoxy/decktation/actions/workflows/build.yml?query=branch%3Amaster)
 [![Integration tests](https://github.com/silverfoxy/decktation/actions/workflows/integration.yml/badge.svg?branch=master&event=push)](https://github.com/silverfoxy/decktation/actions/workflows/integration.yml?query=branch%3Amaster)
 
