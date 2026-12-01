@@ -42,7 +42,7 @@ npm run build
 
 Rename `build-output/Decktation-arm64.zip` to `Decktation.zip`, then choose **Install Plugin from ZIP** in Decky Settings. The first use downloads a model of about 740 MB. See the [ARM64 guide](https://github.com/Christofo/decktation/blob/feat/linux-arm64/doc/ARM64.md) for details and troubleshooting.
 
-Report problems with this build to [this fork](https://github.com/Christofo/decktation), not to silverfoxy or the Armada project.
+This build is not supported by the silverfoxy or Armada projects.
 
 ---
 
